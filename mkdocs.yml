@@ -1,0 +1,6 @@
+site_name: GazeTracking
+site_description: Initial project documentation.
+repo_url: https://github.com/mrhunsaker/GazeTracking
+
+theme:
+  name: catppuccin
