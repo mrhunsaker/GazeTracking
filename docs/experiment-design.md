@@ -41,11 +41,15 @@ The participant seed supports repeatable randomization. Preserve the seed and ma
 
 ## Data handling and privacy
 
-Gaze records and derived outputs may be sensitive even when names are absent: participant codes, initials, timestamps, webcam-derived gaze coordinates, and behavioral responses can identify a person in combination. The repository README describes entering participant initials; initials are not anonymous identifiers. Use study-specific codes, keep any re-identification key separately under restricted access, and avoid collecting direct identifiers unless the approved protocol requires them.
+Gaze records and derived outputs may be sensitive even when names are absent: participant codes, initials, timestamps, webcam-derived gaze coordinates, and behavioral responses can identify a person in combination. The README describes entering participant initials; initials are not anonymous identifiers. Use study-specific codes, keep any re-identification key separately under restricted access, and avoid collecting direct identifiers unless the approved protocol requires them.
+
+The HTTPS server's `POST /api/save-experiment-data` endpoint expects a participant identifier and writes submitted JSON to `data/to_analyze/`. The analysis script copies its input and writes figures/reports under `./data/<input-file-stem>/`. Treat these directories and all derived outputs as sensitive study data; keep them outside public source control and use approved access-controlled storage. See [Data export and analysis workflow](data-export-analysis.md) for commands and output details.
 
 Secure exported files, limit access, and follow the applicable consent, ethics-review, and retention requirements. A project description or code comment about IRB-conscious design is not evidence of institutional approval or legal compliance.
 
-**Repository hygiene note:** the repository contains directories for raw and processed experiment exports. Do not assume all tracked data are synthetic. Review the files and Git history for real participant data before public distribution. Deleting a file from the latest commit does not remove earlier versions from Git history.
+## Repository hygiene note
+
+The current tracked `experimentalData/` directory contains a schema/example document, not a participant export directory. This does not establish that all historical commits or other locations are free of participant data; review the repository and Git history before public distribution. The current tree also includes a large tracked `node_modules/` directory and server log/PID artifacts. These should be handled as separate repository-maintenance cleanup.
 
 ## Related resources
 
