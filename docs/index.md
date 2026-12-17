@@ -1,24 +1,62 @@
-# GazeTracking
+# GazeTracking Experiment
 
-This is the initial documentation landing page for **GazeTracking**. Project-specific guides will be added here as the documentation develops.
+A browser-based gaze-tracking experiment platform with a Node/Express HTTPS server and WebGazer.js-based eye tracking. The project emphasizes deterministic stimulus selection, calibration checks, local data export, and collection of both raw and processed gaze information.
 
-## Source code
+[Source repository](https://github.com/mrhunsaker/GazeTracking) · [Issues](https://github.com/mrhunsaker/GazeTracking/issues)
 
-The source code, downloads, issue tracking, and project history are available in the GitHub repository:
+## Capabilities
 
-- [https://github.com/mrhunsaker/GazeTracking](https://github.com/mrhunsaker/GazeTracking)
+The README describes several enhancements around the WebGazer.js runtime:
 
-## Get the source
+- Kalman filtering to smooth gaze estimates;
+- head-pose compensation to reduce sensitivity to head movement;
+- outlier detection to reject implausible gaze positions;
+- adaptive sampling rates (approximately 30–60 frames per second);
+- calibration validation and refinement when accuracy is low;
+- periodic recalibration to reduce drift over longer sessions.
 
-Clone the repository with Git:
+Stimulus categories include shapes, colors, abstract images, and pictures. A manifest-driven design and participant-seeded pseudo-random number generator are used to make trial ordering reproducible. On completion, data are exported locally as JSON with raw and compensated gaze coordinates and head-pose metadata; optional CSV aggregation is also described.
+
+## Requirements
+
+- A modern browser with WebRTC support (for example, current Chrome, Firefox, or Edge).
+- A webcam and permission to use it.
+- Node.js and npm for the local HTTPS server/API.
+- HTTPS and a valid local certificate setup, because browser webcam access requires a secure context (localhost is treated specially by modern browsers).
+
+## Run the experiment
+
+On macOS or Linux, the repository documents:
 
 ```bash
-git clone https://github.com/mrhunsaker/GazeTracking.git
-cd GazeTracking
+chmod +x runexperiment.sh
+./runexperiment.sh
 ```
 
-For release assets or downloadable files, see the repository's GitHub page.
+To install server dependencies and run the HTTPS Express server from the repository root:
 
-## Documentation status
+```bash
+npm install
+npm run serve-with-api-https
+```
 
-This page is a starting point. Consult the repository README and source files for current project details.
+The server is documented at `https://localhost:8000`.
+
+On Windows, use the supplied `runexperiment.ps1` PowerShell script or `runexperiment.bat` from Command Prompt. If PowerShell blocks script execution, follow the execution-policy guidance in the repository README rather than permanently weakening system policy.
+
+## Participant workflow
+
+1. Enter the participant identifier requested by the experiment (the README describes initials).
+2. Select a stimulus category and trial count.
+3. Complete the calibration procedure and review its quality validation.
+4. Complete the stimulus trials while maintaining the webcam's view of the participant.
+5. Allow the experiment's periodic recalibration to run.
+6. Save the JSON data export at the end of the session.
+
+The README describes automatic calibration refinement when initial accuracy is below 75% and recalibration every 10 trials. Verify these settings against the current experiment configuration before collecting formal data.
+
+## Data handling and research practice
+
+The project describes an IRB-conscious design that avoids collecting personally identifying information and uses reproducible randomization. Researchers must still obtain appropriate approvals, explain webcam use, secure exported data, and follow their institution's retention and consent requirements. Inspect the JSON schema and local storage behavior before deploying with participants.
+
+For SSL setup, browser troubleshooting, and stimulus generation, consult the full [repository README](https://github.com/mrhunsaker/GazeTracking/blob/main/README.md).
