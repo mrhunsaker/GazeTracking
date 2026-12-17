@@ -60,3 +60,9 @@ The README describes automatic calibration refinement when initial accuracy is b
 The project describes an IRB-conscious design that avoids collecting personally identifying information and uses reproducible randomization. Researchers must still obtain appropriate approvals, explain webcam use, secure exported data, and follow their institution's retention and consent requirements. Inspect the JSON schema and local storage behavior before deploying with participants.
 
 For SSL setup, browser troubleshooting, and stimulus generation, consult the full [repository README](https://github.com/mrhunsaker/GazeTracking/blob/main/README.md).
+
+## Experiment implementation
+
+- [Experiment design and trial processing](experiment-design.md)
+- [Trial manager source](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/TrialManager.js)
+- [Trial manifest](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/trial_manifest.json)
