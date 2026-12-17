@@ -1,28 +1,30 @@
 # GazeTracking Experiment
 
-A browser-based gaze-tracking experiment platform with a Node/Express HTTPS server and WebGazer.js-based eye tracking. The project emphasizes deterministic stimulus selection, calibration checks, local data export, and collection of both raw and processed gaze information.
+A browser-based gaze-tracking experiment platform with a Node/Express HTTPS server and WebGazer.js-based eye tracking. The project includes calibration, stimulus presentation, gaze processing, and local data export.
 
 [Source repository](https://github.com/mrhunsaker/GazeTracking) · [Issues](https://github.com/mrhunsaker/GazeTracking/issues)
 
+> **Participant privacy review required:** the documented workflow asks for participant initials, and tracked experiment-export directories may contain gaze records, timestamps, or participant-linked files. Initials are identifying information. Review the repository and Git history before public distribution; use coded identifiers and restricted storage for study exports.
+
 ## Capabilities
 
-The README describes several enhancements around the WebGazer.js runtime:
+The README describes:
 
 - Kalman filtering to smooth gaze estimates;
-- head-pose compensation to reduce sensitivity to head movement;
-- outlier detection to reject implausible gaze positions;
-- adaptive sampling rates (approximately 30–60 frames per second);
-- calibration validation and refinement when accuracy is low;
-- periodic recalibration to reduce drift over longer sessions.
+- head-pose compensation;
+- outlier detection for implausible gaze positions;
+- calibration validation and periodic recalibration;
+- manifest-driven stimulus/trial configuration and seeded randomization;
+- local JSON export of raw and processed gaze information, with optional CSV aggregation.
 
-Stimulus categories include shapes, colors, abstract images, and pictures. A manifest-driven design and participant-seeded pseudo-random number generator are used to make trial ordering reproducible. On completion, data are exported locally as JSON with raw and compensated gaze coordinates and head-pose metadata; optional CSV aggregation is also described.
+These are implementation features, not a substitute for validating measurement accuracy in the actual browser, webcam, and lighting conditions used for a study.
 
 ## Requirements
 
-- A modern browser with WebRTC support (for example, current Chrome, Firefox, or Edge).
+- A modern browser with webcam/WebRTC support.
 - A webcam and permission to use it.
 - Node.js and npm for the local HTTPS server/API.
-- HTTPS and a valid local certificate setup, because browser webcam access requires a secure context (localhost is treated specially by modern browsers).
+- HTTPS and a valid local certificate setup; modern browsers require a secure context for webcam access (localhost is treated specially).
 
 ## Run the experiment
 
@@ -42,27 +44,27 @@ npm run serve-with-api-https
 
 The server is documented at `https://localhost:8000`.
 
-On Windows, use the supplied `runexperiment.ps1` PowerShell script or `runexperiment.bat` from Command Prompt. If PowerShell blocks script execution, follow the execution-policy guidance in the repository README rather than permanently weakening system policy.
+On Windows, use the supplied `runexperiment.ps1` or `runexperiment.bat` script. Follow the repository README for certificate and browser troubleshooting.
 
 ## Participant workflow
 
-1. Enter the participant identifier requested by the experiment (the README describes initials).
-2. Select a stimulus category and trial count.
-3. Complete the calibration procedure and review its quality validation.
-4. Complete the stimulus trials while maintaining the webcam's view of the participant.
-5. Allow the experiment's periodic recalibration to run.
-6. Save the JSON data export at the end of the session.
+1. Configure the study and confirm the current trial manifest.
+2. Use a study-specific participant code rather than initials where the protocol permits.
+3. Confirm informed consent and webcam permission before starting.
+4. Complete calibration and inspect the quality feedback.
+5. Complete the practice and experimental trials.
+6. Save the session export to an access-controlled location.
+7. Verify the export and record the manifest/software version for reproducibility.
 
-The README describes automatic calibration refinement when initial accuracy is below 75% and recalibration every 10 trials. Verify these settings against the current experiment configuration before collecting formal data.
-
-## Data handling and research practice
-
-The project describes an IRB-conscious design that avoids collecting personally identifying information and uses reproducible randomization. Researchers must still obtain appropriate approvals, explain webcam use, secure exported data, and follow their institution's retention and consent requirements. Inspect the JSON schema and local storage behavior before deploying with participants.
-
-For SSL setup, browser troubleshooting, and stimulus generation, consult the full [repository README](https://github.com/mrhunsaker/GazeTracking/blob/main/README.md).
+The README describes calibration refinement when initial accuracy is below 75% and recalibration every 10 trials. Verify these behaviors against the current code/configuration before formal data collection.
 
 ## Experiment implementation
 
 - [Experiment design and trial processing](experiment-design.md)
 - [Trial manager source](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/TrialManager.js)
 - [Trial manifest](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/trial_manifest.json)
+- [Analysis scripts](https://github.com/mrhunsaker/GazeTracking/tree/main/scripts/AnalysisScripts)
+
+## Research data governance
+
+Gaze coordinates, webcam-derived measurements, participant identifiers, timestamps, and behavioral responses may be personal or sensitive data. Use approved consent and ethics procedures, restrict access to exports, maintain a separate protected re-identification key if needed, and apply institutional retention/deletion rules. An IRB-conscious design description is not evidence of IRB approval or regulatory compliance.
