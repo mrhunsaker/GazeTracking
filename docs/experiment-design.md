@@ -1,34 +1,51 @@
 # Experiment design and trial processing
 
-The browser experiment is implemented under `StudentFolders/Experiment/`. The main trial controller is `TrialManager.js`, and the stimulus/trial parameters are described by `trial_manifest.json`.
+The browser experiment is implemented under `StudentFolders/Experiment/`. The main trial controller is `TrialManager.js`, and the trial/stimulus configuration is stored in `trial_manifest.json`.
 
-## Manifest structure
+## Manifest configuration
 
-The checked-in manifest defines:
+The checked-in manifest is the source of truth for the current experiment configuration.
 
-- stimulus shape labels (including circle, square, triangle, and polygons);
-- color categories with light/dark variants;
-- easy and hard difficulty levels;
-- an optional practice block;
-- four experimental blocks with ten trials per block;
-- a two-second rest between blocks;
-- Latin-square counterbalancing of the difficulty factor;
-- target/foil constraints, including same-shape foils and color non-repetition across blocks;
-- center, blank, choice, inter-trial, and sampling intervals.
+| Setting | Current value |
+|---|---|
+| Seeded randomization | Enabled |
+| Shape set | 13 labels: ellipse, circle, square, rectangle, triangle, pentagon through dodecagon |
+| Color set | White plus light/dark variants for red, orange, yellow, green, blue, and purple |
+| Difficulty values | Easy: 1.75 and 2.00; hard: 1.25 and 1.50 |
+| Practice | Enabled; 1 block of 8 trials |
+| Main experiment | 4 blocks × 10 trials |
+| Rest between blocks | 2 seconds |
+| Counterbalancing | Latin square over difficulty |
+| Foil constraint | Same-shape foils |
+| Cross-block color constraint | No color repeat across blocks |
 
-The manifest is the authoritative configuration for trial generation. When changing trial count or stimulus factors, update the manifest and the experiment logic together, then run the experiment's unit/sanity checks.
+The manifest's timing parameters are:
+
+| Phase/setting | Duration |
+|---|---:|
+| Center display | 2,500 ms |
+| Blank interval | 2,000 ms |
+| Choice display | 10,000 ms |
+| Inter-trial interval | 2,000 ms |
+| Gaze sample interval | 250 ms |
+
+These are configuration values, not guarantees about end-to-end browser timing. Actual presentation and sampling can be affected by browser scheduling, device performance, webcam frame rate, and permissions. Record the software/configuration version with study data.
+
+When changing trial counts, stimulus factors, or timings, update the manifest and the experiment logic together. Validate generated trial sequences before collecting participant data.
 
 ## TrialManager responsibilities
 
-The JavaScript `TrialManager` owns participant-seeded randomization, block/trial progression, practice state, stimulus image lists, and gaze processing state. The implementation initializes separate Kalman filter state for horizontal and vertical gaze coordinates, tracks a baseline head pose, retains a short history of recent gaze points for outlier handling, and records sampling timing.
+The JavaScript `TrialManager` owns participant-seeded randomization, block/trial progression, practice state, stimulus image lists, and gaze-processing state. The implementation initializes separate Kalman filter state for horizontal and vertical gaze coordinates, tracks a baseline head pose, retains a short history of recent gaze points for outlier handling, and records sampling timing.
 
-The participant seed is used to make randomization repeatable. Preserve the seed and manifest version with each session if exact trial-order reconstruction is required.
+The participant seed supports repeatable randomization. Preserve the seed and manifest version with each session if exact trial-order reconstruction is required.
 
-## Data and privacy
+## Data handling and privacy
 
-Gaze records and derived outputs may be sensitive even when names are not present: participant codes, timestamps, webcam-derived gaze coordinates, and behavioral responses can be identifying in combination. Store exports in an access-controlled location, remove identifying data before sharing, and follow the applicable consent, ethics, and retention requirements.
+Gaze records and derived outputs may be sensitive even when names are absent: participant codes, initials, timestamps, webcam-derived gaze coordinates, and behavioral responses can identify a person in combination. The repository README describes entering participant initials; initials are not anonymous identifiers. Use study-specific codes, keep any re-identification key separately under restricted access, and avoid collecting direct identifiers unless the approved protocol requires them.
 
-**Repository hygiene note:** the repository contains directories named for completed and raw experiment exports. Do not assume all tracked data are synthetic. Review and remove or de-identify any real participant data before public distribution; deleting a file from the latest commit does not remove it from Git history.
+Secure exported files, limit access, and follow the applicable consent, ethics-review, and retention requirements. A project description or code comment about IRB-conscious design is not evidence of institutional approval or legal compliance.
+
+**Repository hygiene note:** the repository contains directories for raw and processed experiment exports. Do not assume all tracked data are synthetic. Review the files and Git history for real participant data before public distribution. Deleting a file from the latest commit does not remove earlier versions from Git history.
 
 ## Related resources
 
