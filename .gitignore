@@ -33,6 +33,7 @@ storybook-static/
 # Vite cache
 .vite/
 
+nodemodules/
 # Webpack cache
 .cache/
 
@@ -125,4 +126,5 @@ eslint.config.mjs
 .prettierrc
 .prettierignore
 
+node_modules/
 *.svg
