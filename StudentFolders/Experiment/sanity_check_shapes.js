@@ -5,14 +5,15 @@
 
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(new URL(import.meta.url).pathname);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(__dirname, 'experiment-shapes');
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'trial_manifest.json'), 'utf8'));
 
 const shapes = manifest.shapes;
 const colors = manifest.colors;
-const targetRatio = '1.00';
+const targetRatio = manifest.constraints?.targetRatio || '1.00';
 const ratios = [...new Set([].concat(...Object.values(manifest.difficultyLevels)))];
 
 function expectedFilenames(shape, ratio, color) {
