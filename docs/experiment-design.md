@@ -57,3 +57,18 @@ The current tracked `experimentalData/` directory contains a schema/example docu
 - [Trial manager](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/TrialManager.js)
 - [Trial manifest](https://github.com/mrhunsaker/GazeTracking/blob/main/StudentFolders/Experiment/trial_manifest.json)
 - [Analysis scripts](https://github.com/mrhunsaker/GazeTracking/tree/main/scripts/AnalysisScripts)
+
+
+## Generating browser experiment stimuli
+
+The repository intentionally does not track generated SVG stimuli: the root `.gitignore` excludes SVG files. Generate the stimulus set from the checked-in manifest before running the browser experiment:
+
+```bash
+npm run generate:stimuli
+npm test
+node StudentFolders/Experiment/sanity_check_shapes.js
+```
+
+The generator reads `StudentFolders/Experiment/trial_manifest.json` and writes target and foil files into `StudentFolders/Experiment/experiment-shapes/`. It creates one SVG for each configured shape, color, and unique ratio, using a consistent viewBox, a color fill, and a dark outline. The current manifest produces the complete target/foil combination set. The generated directory is local build output and remains ignored by Git; rerun the generator whenever the manifest's shape, color, or ratio values change.
+
+The CI workflow generates these files in its ephemeral runner before validating file coverage and counterbalancing. A passing CI run therefore confirms the generator and manifest are mutually consistent; it does not mean the generated SVGs have been committed.
