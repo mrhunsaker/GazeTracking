@@ -28,12 +28,20 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          node --check index.js
           node --check server.js
+          node --check StudentFolders/Experiment/server.js
+          node --check StudentFolders/Experiment/TrialManager.js
+          node --check StudentFolders/Experiment/generate_stimuli.js
+          node --check StudentFolders/Experiment/sanity_check_shapes.js
           node --check tests/run_unit_tests.js
 
-      - name: Validate experiment manifest and stimulus coverage
-        run: npm test
+      - name: Generate deterministic SVG stimuli from the manifest
+        run: npm run generate:stimuli
+
+      - name: Validate manifest, stimuli, and counterbalancing
+        run: |
+          npm test
+          node StudentFolders/Experiment/sanity_check_shapes.js
 
   python:
     runs-on: ubuntu-latest
