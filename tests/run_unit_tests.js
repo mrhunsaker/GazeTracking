@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'node:url';
 
-const EXP_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'StudentFolders', 'Experiment');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const EXP_DIR = path.resolve(HERE, '..', 'StudentFolders', 'Experiment');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(EXP_DIR, 'trial_manifest.json')));
 const SHAPES = MANIFEST.shapes;
 const COLORS = MANIFEST.colors;
@@ -50,12 +52,19 @@ function generateLatinSquare(levels) {
 }
 
 const levels = Object.keys(DIFFICULTIES);
+if (levels.length === 0) throw new Error('Manifest has no difficulty levels');
 const square = generateLatinSquare(levels);
 if (square.length !== levels.length) throw new Error('Latin square size mismatch');
-// uniqueness
-const rows = new Set(square.map(r => r.join(',')));
-if (rows.size !== square.length) throw new Error('Latin square rows not unique');
-console.log('PASS: Latin-square generated with unique rows');
+if (!square.every(row => row.length === levels.length && levels.every(level => row.includes(level)))) {
+  throw new Error('Latin-square rows must each contain every difficulty exactly once');
+}
+const rows = new Set(square.map(row => row.join(',')));
+if (rows.size !== square.length) throw new Error('Latin-square rows not unique');
+for (let column = 0; column < levels.length; column++) {
+  const values = new Set(square.map(row => row[column]));
+  if (values.size !== levels.length) throw new Error(`Latin-square column ${column} is not unique`);
+}
+console.log('PASS: Latin-square rows and columns are balanced');
 
 // 5) Deterministic RNG / assignment test (simple)
 function seededRandom(seed) {
@@ -72,10 +81,20 @@ function assignCounterbalancing(pid) {
   return sq[pid % sq.length];
 }
 
-// ensure deterministic for a few sample pids
+// Verify seeded RNG repeatability and assignment determinism.
+const rngA = seededRandom(2026);
+const rngB = seededRandom(2026);
+for (let i = 0; i < 10; i++) {
+  const a = rngA();
+  const b = rngB();
+  if (a !== b || a < 0 || a >= 1) throw new Error('Seeded RNG is not deterministic or out of range');
+}
 const a = assignCounterbalancing(5);
 const b = assignCounterbalancing(5);
 if (a.join(',') !== b.join(',')) throw new Error('Counterbalancing not deterministic');
-console.log('PASS: Counterbalancing deterministic for same participant ID');
+if (assignCounterbalancing(0).join(',') !== levels.join(',')) {
+  throw new Error('First participant assignment should follow manifest difficulty order');
+}
+console.log('PASS: Seeded RNG and counterbalancing are deterministic');
 
 console.log('\nALL UNIT TESTS PASSED');
