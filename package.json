@@ -19,15 +19,16 @@
     "license": "Apache-2.0",
     "author": "Michael Ryan Hunsaker, M.Ed., Ph.D.",
     "type": "module",
-    "main": "index.js",
+    "main": "server.js",
     "scripts": {
-        "start": "node index.js",
+        "start": "node server.js",
         "serve-with-api": "node server.js",
         "serve-with-api-https": "node server.js",
         "test": "node tests/run_unit_tests.js",
         "build": "webpack --config webpack.config.js",
         "lint": "eslint .",
-        "test:manifest": "node tests/run_unit_tests.js"
+        "test:manifest": "node tests/run_unit_tests.js",
+        "generate:stimuli": "node StudentFolders/Experiment/generate_stimuli.js"
     },
     "dependencies": {
         "express": "^4.22.1",
