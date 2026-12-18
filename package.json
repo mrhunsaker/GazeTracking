@@ -24,9 +24,10 @@
         "start": "node index.js",
         "serve-with-api": "node server.js",
         "serve-with-api-https": "node server.js",
-        "test": "jest",
+        "test": "node tests/run_unit_tests.js",
         "build": "webpack --config webpack.config.js",
-        "lint": "eslint ."
+        "lint": "eslint .",
+        "test:manifest": "node tests/run_unit_tests.js"
     },
     "dependencies": {
         "express": "^4.22.1",
